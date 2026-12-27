@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devoirs & Travaux — Ma Classe</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --border: #2a2f3a;
+      --text: #e6e8ec;
+      --muted: #9aa0ac;
+      --accent: #3b82f6;
+      --urgent: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.2rem; font-weight: 700; }
+    .subtitle { font-size: 0.8rem; color: var(--muted); }
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active { opacity: 0.8; }
+    .carte {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .carte.urgent { border-left: 4px solid var(--urgent); }
+    .haut {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .matiere {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #60a5fa;
+    }
+    .date {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #252a34;
+      color: var(--muted);
+    }
+    .urgent .date {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      font-weight: 600;
+    }
+    .description { font-size: 0.92rem; }
+    .vide { text-align: center; color: var(--muted); margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Devoirs & Travaux</h1>
+      <div class="subtitle" id="maj">Mis à jour récemment</div>
+    </div>
+    <button onclick="copierWhatsApp()" id="btnCopie">Copier pour WhatsApp</button>
+  </header>
+
+  <main id="liste"></main>
+
+  <script>
+    // ==========================================
+    // ZONE DE MISE À JOUR (Modifie uniquement ici)
+    // ==========================================
+    const DERNIERE_MAJ = "Vendredi 25 decembre";
+
+    const DEVOIRS = [
+      {
+        matiere: "Histoire-Geo",
+        date: "Mercredi 6 Janvier 2027",
+        urgent: true,
+        texte: "<strong>Les mouvements revendicatifs des differentes classes sociales à Saint-Domingue et la revolution de 1791</strong>.<br> [1]- Definissez les concepts suivants : Classe Sociale ; Categorie Sociale et Groupe Social. <br> [2]- Identifiez les revendications de chacune des classes. <br> [3]- Presentez les contradictions qui existaient dans la colonie. <br> [4]- Les liens entre les mouvements revendicatifs des groupes sociaux et la revolution de Saint-Domingue. "
+      }
+    ];
+    // ==========================================
+
+    document.getElementById("maj").textContent = "MàJ : " + DERNIERE_MAJ;
+    const liste = document.getElementById("liste");
+
+    if (DEVOIRS.length === 0) {
+      liste.innerHTML = '<div class="vide">Aucun devoir enregistré pour le moment.</div>';
+    } else {
+      liste.innerHTML = DEVOIRS.map(d => `
+        <div class="carte ${d.urgent ? 'urgent' : ''}">
+          <div class="haut">
+            <span class="matiere">${d.matiere}</span>
+            <span class="date">${d.urgent ? '🔴 ' : ''}${d.date}</span>
+          </div>
+          <div class="description">${d.texte}</div>
+        </div>
+      `).join("");
+    }
+
+    function copierWhatsApp() {
+      let msg = `*📚 DEVOIRS & TRAVAUX (${DERNIERE_MAJ})*\n\n`;
+      DEVOIRS.forEach(d => {
+        msg += `• *${d.matiere}* (${d.date}) : ${d.texte}\n`;
+      });
+      navigator.clipboard.writeText(msg).then(() => {
+        const btn = document.getElementById("btnCopie");
+        btn.textContent = "Copié !";
+        setTimeout(() => btn.textContent = "Copier pour WhatsApp", 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
